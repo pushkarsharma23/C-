@@ -1,0 +1,34 @@
+// 6. Creating Threads Using Thread Class //
+class MyThread1 extends Thread {
+    @Override 
+    public void run() {
+        for(int i = 1; i<=10 ; i++) {
+            System.out.println(getName() + " : " + i);
+        }
+    }
+}
+
+class MyThread2 extends Thread {
+    @Override 
+    public void run() {
+        for(int i = 10; i>=1 ; i--) {
+            System.out.println(getName() + " : " + i);
+        }
+    }
+}
+
+public class ThreadMain {
+    public static void main(String[] args) {
+
+        MyThread1 t1 = new MyThread1();
+        MyThread2 t2 = new MyThread2();
+
+        t1.setName("THread 1");
+        t2.setName("Thread 2");
+
+        t1.start();
+        t2.start();
+
+
+    }
+}
